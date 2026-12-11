@@ -1,4 +1,5 @@
 import os
+from operator import itemgetter
 
 INPUT_DIR = "/input"
 OUTPUT_DIR = "/output"
@@ -27,8 +28,8 @@ def main():
             f.write("-1\n")
         return
 
-    edges = [(w, u, v) for u, v, w in zip(nums, nums, nums)]
-    edges.sort()
+    edges = list(zip(nums, nums, nums))
+    edges.sort(key=itemgetter(2))
 
     parent = list(range(n))
     size = [1] * n
@@ -36,7 +37,7 @@ def main():
     taken = 0
     need = n - 1
 
-    for w, u, v in edges:
+    for u, v, w in edges:
         while parent[u] != u:
             parent[u] = parent[parent[u]]
             u = parent[u]
