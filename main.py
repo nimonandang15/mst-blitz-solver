@@ -1,8 +1,8 @@
 import os
 from operator import itemgetter
 
-INPUT_DIR = "/input"
-OUTPUT_DIR = "/output"
+INPUT_DIR = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 
 
 def main():
